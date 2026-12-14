@@ -22,13 +22,13 @@ CLI
 ##### Update Software Packages
 
 ```Shell
-sudo apt update -y && sudo apt full-upgrade -y && sudo apt autoremove -y && sudo apt autoclean -y
+sudo apt update && sudo apt full-upgrade -y && sudo apt autoremove -y && sudo apt autoclean
 ```
 
 ##### Remove Package
 
 ```Shell
-sudo apt purge -y <package_name> && sudo apt autoremove -y && sudo apt autoclean
+sudo apt purge -y <package_name> && sudo apt autoremove --purge -y && sudo apt autoclean
 ```
 
 <br />
@@ -37,13 +37,13 @@ sudo apt purge -y <package_name> && sudo apt autoremove -y && sudo apt autoclean
 
 <br />
 
-##### String from Your Home Directory and Higher
+##### String from Your Home Directory and Below
 
 ```
 grep -r "<string>" ~/ 2>/dev/null
 ```
 
-##### Files by Extension from Home Directory and Higher
+##### Files by Extension from Home Directory and Below
 ```
 find ~/ -type f -name "*.<extension>" 2>/dev/null
 ```
@@ -81,7 +81,7 @@ find ~/ -type f -name "*.<extension>" 2>/dev/null
 <br />
 
 ```
-printf '\nalias xx="clear"; alias vv="sudo apt update -y && sudo apt full-upgrade -y && sudo apt autoremove -y && sudo apt autoclean -y"\n' >> ~/.bashrc
+printf '\nalias xx="clear"; alias vv="sudo apt update && sudo apt full-upgrade -y && sudo apt autoremove -y && sudo apt autoclean"\n' >> ~/.bashrc
 ```
 > Open a new terminal for this to work: `xx` to clear the terminal, `vv` to update packages
 
@@ -141,6 +141,13 @@ git push --set-upstream origin <new_name>
 <br />
 
 ```
+git checkout <reference_branch> && git pull
+```
+> Leave the branch to delete and get the latest changes
+
+<br />
+
+```
 git branch -d <feature_branch>
 ```
 > Delete the local branch, `-D` to force delete
@@ -182,15 +189,16 @@ git push origin <feature_branch>
 git log --author="<username>"
 ```
 
-> If GitHub's `noreply` email address appears, use `<username>@users.noreply.github.com`
+> If GitHub's `noreply` email address appears, copy it exactly as shown
 
 <br />
 
 ##### Set Your No Reply
 
 ```
-git config user.email "<username>@users.noreply.github.com"
+git config user.email "<id>+<username>@users.noreply.github.com"
 ```
+> Accounts created before July 18, 2017 may use `<username>@users.noreply.github.com`
 
 <br />
 
@@ -199,7 +207,7 @@ git config user.email "<username>@users.noreply.github.com"
 ```
 Message...
 
-Co-authored-by: username1 <username1@users.noreply.github.com>
+Co-authored-by: username1 <id+username1@users.noreply.github.com>
 Co-authored-by: username2 <username2@example.com>
 ...
 ```
@@ -222,7 +230,7 @@ git stash
 <br />
 
 ```
-git stash save <message>
+git stash push -m "<message>"
 ```
 > Stash with a message
 
@@ -345,7 +353,7 @@ git reset --hard HEAD~1
 <br />
 
 ```
-git commit --amend -m <new_message> && git push --force
+git commit --amend -m "<new_message>" && git push --force
 ```
 > Update the last commit message and overwrite the remote history
 > <br /><br />
@@ -362,7 +370,7 @@ This process allows you to combine the last commit as a patch with the previous 
 ```
 git rebase -i HEAD~2
 ```
-> Change `pick` to `squash`, follow the editor instructions to save and exit
+> On the second line, change `pick` to `squash`, follow the editor instructions to save and exit
 
 <br />
 
@@ -388,12 +396,12 @@ git branch -a | grep <keyword>
 
 <br />
 
-###### Changed Files Since Branch Creation
+###### Files That Differ Between Both Branches
 
 ```
-git checkout <reference_branch> && git diff --name-only <feature_branch>
+git diff --name-only <reference_branch> <feature_branch>
 ```
-> Do not forget to `git checkout <feature_branch>` afterwards
+> From any branch, also includes changes made on `<reference_branch>` since branch creation
 
 <br />
 
@@ -473,10 +481,7 @@ git pull && npm install && npm run <script>
 
 #### Stop
 
-```Shell
-npm run <script>
-```
-> After `Ctrl|Cmd + C`
+> Press `Ctrl + C` in the terminal running the script
 
 <br />
 
@@ -703,13 +708,13 @@ NY
 New York
 ```
 ```
-+12127773333
++12125550123
 ```
 ```
-lorem-quantum@test.glitch
+lorem-quantum@example.com
 ```
 ```
-https://fake.false.glitch
+https://fake.example.com
 ```
 ```
 N30-SP00N-404-N0TF0UND-M4TR1X-G71TCH
@@ -745,7 +750,7 @@ External, Public, Personal, Internal, References, Desk.
 ```yaml
 type: ________
 url: ________
-tile: ________
+title: ________
 report: |
   ________
   ________

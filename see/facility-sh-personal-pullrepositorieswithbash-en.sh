@@ -10,9 +10,9 @@
 # Or, find the repositories in the current directory
 
 if [ ! -z "$1" ]; then
-    repositories=($(find "$1" -maxdepth 1 -type d -exec basename {} \;))
+    repositories=($(find "$1" -mindepth 1 -maxdepth 1 -type d -exec basename {} \;))
 else
-    repositories=($(find . -maxdepth 1 -type d -exec basename {} \;))
+    repositories=($(find . -mindepth 1 -maxdepth 1 -type d -exec basename {} \;))
 fi
 
 # Search without subdirectories to retrieve each directory name without its path
@@ -27,12 +27,8 @@ directory=${1:-$(pwd)}
 
 
 for repository in "${repositories[@]}"; do
-    if [ "$repository" != "." ]; then
-        echo "Pulling from $repository:"
-        (cd "$directory/$repository" && git pull)
-        wait # for the return of each pull before looping to the next
-    fi
+    echo "Pulling from $repository:"
+    (cd "$directory/$repository" && git pull)
 done
 
-# Avoid the current directory, which is not subject to pull but contains repositories
-
+# Each pull finishes before the loop moves on to the next repository

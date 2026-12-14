@@ -2,7 +2,7 @@
 
 to_branch_name_format() {
     echo "$1" | \
-        iconv -f utf-8 -t ascii//TRANSLIT | \
+        LC_ALL=C.UTF-8 iconv -f utf-8 -t ascii//TRANSLIT | \
         tr '[:upper:]' '[:lower:]' | \
         sed 's/[^a-z0-9 -]/-/g' | \
         tr ' ' '-' | \
@@ -12,7 +12,7 @@ to_branch_name_format() {
 
 to_pr_title_format() {
     echo "$1" | \
-        iconv -f utf-8 -t ascii//TRANSLIT | \
+        LC_ALL=C.UTF-8 iconv -f utf-8 -t ascii//TRANSLIT | \
         sed 's/[^a-zA-Z0-9 -]/ /g' | \
         tr '-' ' ' | \
         sed 's/  */ /g' | \
@@ -39,13 +39,7 @@ to_pr_title_format() {
 }
 
 if [ "$1" = "-pr" ] && [ -n "$2" ]; then
-    input="$2"
-    # Detect if input is kebab-case (contains - and no spaces)
-    if [[ "$input" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
-        pr_title=$(to_pr_title_format "$input")
-    else
-        pr_title=$(to_pr_title_format "$(to_branch_name_format "$input")")
-    fi
+    pr_title=$(to_pr_title_format "$2")
     echo "$pr_title"
 elif [ "$#" -eq 1 ]; then
 

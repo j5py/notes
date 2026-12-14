@@ -30,6 +30,6 @@ for repository in $repositories
 do
 	echo "Pulling from $repository:"
 	(cd "$directory/$repository" && git pull)
-	wait # for the return of each pull before looping to the next
 done
 
+# Each pull finishes before the loop moves on to the next repository
