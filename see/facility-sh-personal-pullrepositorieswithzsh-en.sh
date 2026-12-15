@@ -1,4 +1,4 @@
-#!/usr/bin/zsh
+#!/usr/bin/env zsh
 
 # The shebang above may not match your environment
 # In Unix or GNU/Linux, enter `which zsh` to find the path of your interpreter
@@ -33,3 +33,14 @@ do
 done
 
 # Each pull finishes before the loop moves on to the next repository
+
+
+
+: <<'END_COPY_ALIAS_SETUP_INSTRUCTIONS'
+cat >> ~/.zshrc << 'EOF'
+
+alias pp='(cd ~/<path/to/the/directory> && ./<filename>.sh)'
+EOF
+END_COPY_ALIAS_SETUP_INSTRUCTIONS
+
+# Replace the placeholders, then paste it in your terminal to add the pp alias and run <filename>.sh from any directory
