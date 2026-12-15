@@ -9,13 +9,13 @@
 # Checking for the presence of a directory path as an argument
 # Or, find the repositories in the current directory
 
-if [ ! -z $1 ]; then
-	repositories=($(print -l "$1"/*(/:t)))
+if [ -n "$1" ]; then
+	repositories=("$1"/*(/N:t))
 else
-	repositories=($(print -l ./*(/:t)))
+	repositories=(./*(/N:t))
 fi
 
-# The syntax /*(/:t) is a feature of Zsh that allows you to list directories
+# The syntax /*(/N:t) is a feature of Zsh that allows you to list directories, N avoids an error when there are none
 
 
 
