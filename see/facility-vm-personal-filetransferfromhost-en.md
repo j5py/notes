@@ -35,16 +35,12 @@ ipconfig
 
 
 ```
-cd %userprofile%\Downloads
-```
-
-**OR**
-
-```
 mkdir <directoryName>
 cd <directoryName>
 ```
 > From the directory, use `dir` to list the files and `del <fileName>` to delete one
+
+> **Warning**: the server exposes the whole directory to every device on the same network. In a classroom sharing one Wi-Fi, anyone could browse its content, so create a new directory and place only the file to transfer in it
 
 
 ```
@@ -59,12 +55,12 @@ notepad <fileName>
 ```
 python -m http.server 8000
 ```
-> You can interrupt it with `Ctrl + C`
+> Interrupt it with `Ctrl + C` as soon as the transfer is done
 
 
 
 ## Accessing the File from the Linux Virtual Machine
-> The virtual machine network needs to be configured on Bridge
+> Works with a Bridge network, and usually with NAT as well
 
 
 ```

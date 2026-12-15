@@ -70,7 +70,7 @@ function abc() {
                 stream.report.log(`${step} - ${status} - ${value}`);
             },
             shield: (step, value, error, unexpected) => {
-                if (typeof step !== 'string' || step.length < 1 || step.length > length) throw new Error(`Expect string of length 1-${lenght}`);
+                if (typeof step !== 'string' || step.length < 1 || step.length > length) throw new Error(`Expect string of length 1-${length}`);
                 if (value != null) {
                     if (typeof value === 'number' && !Number.isFinite(value)) throw new Error('Expect finite');
                     if (typeof value === 'bigint') value = value.toString();

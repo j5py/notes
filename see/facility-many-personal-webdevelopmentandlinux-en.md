@@ -81,9 +81,19 @@ find ~/ -type f -name "*.<extension>" 2>/dev/null
 <br />
 
 ```
-printf '\nalias xx="clear"; alias vv="sudo apt update && sudo apt full-upgrade -y && sudo apt autoremove -y && sudo apt autoclean"\n' >> ~/.bashrc
+cat >> ~/.bashrc << 'EOF'
+
+alias xx="clear"
+alias vv="su -P - <admin_username> -c 'sudo apt update && sudo apt full-upgrade -y && sudo apt autoremove -y && sudo apt autoclean'"
+EOF
 ```
-> Open a new terminal for this to work: `xx` to clear the terminal, `vv` to update packages
+> Replace `<admin_username>` with the account that has sudo rights before running it, then open a new terminal for this to work: `xx` to clear the terminal, `vv` to update packages
+
+<br />
+
+> `vv` is meant to be run from a standard account without sudo rights: it switches to the admin account only for the update, and asks for its password twice, once for `su` and once for `sudo`
+> <br /><br />
+> Aliases belong to the account whose `~/.bashrc` defines them: after a manual `su`, they are no longer available
 
 <br />
 
