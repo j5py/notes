@@ -80,6 +80,8 @@ find ~/ -type f -name "*.<extension>" 2>/dev/null
 
 <br />
 
+##### Essential Commands
+
 ```
 cat >> ~/.bashrc << 'EOF'
 
@@ -87,7 +89,7 @@ alias xx="clear"
 alias vv="su -P - <admin_username> -c 'sudo apt update && sudo apt full-upgrade -y && sudo apt autoremove -y && sudo apt autoclean'"
 EOF
 ```
-> Replace `<admin_username>` with the account that has sudo rights before running it, then open a new terminal for this to work: `xx` to clear the terminal, `vv` to update packages
+> Replace `<admin_username>` with the account that has sudo rights before running it: `xx` to clear the terminal, `vv` to update packages
 
 <br />
 
@@ -97,10 +99,24 @@ EOF
 
 <br />
 
+##### If the SSH Agent Fails to Load
+
 ```
-~/.bashrc
+cat >> ~/.bashrc << 'EOF'
+
+alias gg="ssh-add ~/.ssh/id_ed25519"
+EOF
 ```
-> Location
+> `gg` loads the SSH key into the agent, needed to sign commits and push when the SSH agent did not start properly
+
+<br />
+
+##### Reload Without Restarting the Terminal
+
+```
+source ~/.bashrc
+```
+> Re-reads `~/.bashrc` to apply the aliases, no need to close and reopen the terminal
 
 <br /><br /><br />
 
